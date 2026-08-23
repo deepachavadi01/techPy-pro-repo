@@ -18,18 +18,18 @@ export class opportunitiesPage{
         // this.lookupSearchButton = page.locator('//input[@value="Search"]') 
         // this.lookupSaveButton = page.locator('//input[@value="Save"]')
         //this.popup_organization =page.getByText(organizationName, { exact: true })
-      this.saveButton=page.locator('//input[@accesskey="S"]').nth(0),
+      this.saveButton=page.locator('//input[@accesskey="S"]').nth(0)
 
 
         //validation on created  opportinity
-        this.Opportunity_headertext=page.locator('//span[@class="dvHeaderText"]'),
+        this.Opportunity_headertext=page.locator('//span[@class="dvHeaderText"]')
         this.opportunityNameText=page.locator("[name='potentialname']")
     
     }
 
     async createOpportunity(opportunityName, organizationName){     //name→ Opportunity name ,organizationName  → Created Organization name
         await this.opportunitiesModulelink.click()
-        await this.createOpportunitiesButton.waitFor({ state: "visible" });
+        await this.createOpportunitiesButton.waitFor({ state: "visible" })
         await this.createOpportunitiesButton.click()  
         await this.opportunityName.fill(opportunityName)              // "updated_opportunityName" taken form the spec file 
         await selectByLabel(this.relatedto,opportunityTestdata.Relatedto)
