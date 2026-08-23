@@ -1,11 +1,16 @@
-export async function switchToPopup(page, action) {
-
+ export async function switchToPopup(page, action) {
     const [popup] = await Promise.all([
         page.waitForEvent('popup'),
         action()
-    ])
+    ]);
 
-    await popup.waitForLoadState()
+    await popup.waitForLoadState('domcontentloaded');
 
-    return popup
-} 
+    return popup;
+}
+
+// export async function switchToPopup(page, action) {
+//     await action()
+//     await page.waitForLoadState('domcontentloaded')
+//     return page
+// }
