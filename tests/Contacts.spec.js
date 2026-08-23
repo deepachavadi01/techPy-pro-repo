@@ -19,7 +19,7 @@ test("Contacts",async ({page}) => {
     await contacts.createContact(ContactFName)
  
     //verify contact first name
-    //expect (await contacts.verifycontact_fname()).toContain(ContactFName)
+    expect (await contacts.verifycontact_fname()).toContain(ContactFName) //not working
 
     // verify header text
     //expect (await contacts.verifyPage_Heading()).toContain(ContactFName)
